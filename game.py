@@ -79,6 +79,11 @@ class SnakeGame:
         self.food = self.spawn_food()
         self.game_over = False
 
+    
+
+        
+        
+
 
         
             
