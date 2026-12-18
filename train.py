@@ -123,10 +123,17 @@ def train(observation_mode = "board", episodes = 5000, logging_interval=100):
             episode_steps,
             global_step
         ])
-    torch.save(model.state_dict(), f"snake_dqn_{version}.pth")
+    torch.save(
+        model.state_dict(),
+        f"models/snake_dqn_{version}.pth"
+    )
     elapsed = time.perf_counter() - start_time
 
-    with open(f"training_history_{version}.csv", "w", newline="") as file:
+    with open(
+        f"results/training_history_{version}.csv",
+        "w",
+        newline=""
+    ) as file:
         writer = csv.writer(file)
 
         writer.writerow([

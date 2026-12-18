@@ -1,5 +1,19 @@
+# Virtual environments
 .venv/
+venv/
+
+# Python-generated files
 __pycache__/
 *.pyc
+.pytest_cache/
+
+# Operating system files
 .DS_Store
+
+# Unmanaged model checkpoints
 *.pth
+!models/*.pth
+
+# Editor settings
+.vscode/
+.idea/

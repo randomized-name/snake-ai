@@ -46,7 +46,7 @@ def evaluate_random_agent(episodes=1000, width = 20, height = 20):
     print(f"Percent ate one food: {percent_ate_food:.2%}")
 
 def evaluate_trained_agent(
-    model_path="snake_dqn_v1.pth",
+    model_path="models/snake_dqn_v1.pth",
     episodes=10_000,
     width=20,
     height=20,
@@ -137,4 +137,4 @@ def evaluate_trained_agent(
 
 
 if __name__ == "__main__":
-    evaluate_trained_agent(model_path="snake_dqn_v3.pth", observation_mode="spatial",episodes=500, max_episode_steps = 5000)
+    evaluate_trained_agent(model_path="models/snake_dqn_v3.pth", observation_mode="spatial",episodes=500, max_episode_steps = 5000)

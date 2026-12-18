@@ -13,7 +13,7 @@ def run_epsilon_experiment():
         experiment_start = time.perf_counter()
 
         result = evaluate_trained_agent(
-            model_path="snake_dqn_v3.pth",
+            model_path="models/snake_dqn_v3.pth",
             observation_mode="spatial",
             episodes=200,
             max_episode_steps=1000,

@@ -10,17 +10,17 @@ from dqn import QNetwork, flatten_observation
 
 MODELS = {
     1: {
-        "path": "snake_dqn_v1.pth",
+        "path": "models/snake_dqn_v1.pth",
         "mode": "board",
         "name": "V1 / Raw Board"
     },
     2: {
-        "path": "snake_dqn_v2.pth",
+        "path": "models/snake_dqn_v2.pth",
         "mode": "features",
         "name": "V2 / Engineered Features"
     },
     3: {
-        "path": "snake_dqn_v3.pth",
+        "path": "models/snake_dqn_v3.pth",
         "mode": "spatial",
         "name": "V3 / Spatial DQN"
     }
@@ -66,7 +66,7 @@ def predict_action(model, observation):
 
 
 def play_ai(
-    model_path="snake_dqn_v3.pth",
+    model_path="models/snake_dqn_v3.pth",
     width=20,
     height=20,
     observation_mode="spatial",
