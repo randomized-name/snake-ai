@@ -4,9 +4,13 @@ import random
 import torch
 
 def flatten_observation(observation):
-    board = observation["board"].ravel()
-    combined = np.concatenate((board, observation["direction"]))
-    return combined.astype(np.float32)
+    if isinstance(observation, dict):
+        board = observation["board"].ravel()
+        combined = np.concatenate((board, observation["direction"]))
+        return combined.astype(np.float32)
+    elif isinstance(observation, np.ndarray):
+        return observation.ravel().astype(np.float32, copy=False)
+    raise TypeError("observation was neither dictionary nor array")
 
 class QNetwork(nn.Module):
     def __init__(self, input_size):

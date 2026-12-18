@@ -8,7 +8,7 @@ from collections import deque
 import time
 import csv
 
-def train():
+def train(observation_mode = "board", episodes = 5000, logging_interval=100):
     #timer
     start_time = time.perf_counter()
     #hardware
@@ -23,7 +23,6 @@ def train():
     #hyperparameters
     width = 20
     height = 20
-    episodes = 5000
     batch_size = 64
     replay_capacity = 100_000
     replay_warmup = 1000
@@ -34,12 +33,12 @@ def train():
     epsilon_decay = 0.995
     target_synchronization = 1000
     max_episode_steps = 1000
-    logging_interval = 100
 
 
     #initialize environment
-    env = SnakeEnv(width, height)
-    input_size = width * height + 2
+    env = SnakeEnv(width, height, observation_mode=observation_mode)
+    observation, _ = env.reset()
+    input_size = flatten_observation(observation).size
     model = QNetwork(input_size).to(device)
     target_model = QNetwork(input_size).to(device)
     target_model.load_state_dict(model.state_dict())
@@ -50,6 +49,18 @@ def train():
     recent_scores = deque(maxlen = 100)
 
     training_history = []
+
+    #version model
+    versions = {
+        "board": "v1",
+        "features": "v2",
+        "spatial": "v3"
+    }
+
+    version = versions[observation_mode]
+
+    print(f"Observation mode: {observation_mode}")
+    print(f"Input size: {input_size}")
 
     for episode in range(episodes):
         observation, _ = env.reset()
@@ -112,10 +123,10 @@ def train():
             episode_steps,
             global_step
         ])
-    torch.save(model.state_dict(), "snake_dqn_v1.pth")
+    torch.save(model.state_dict(), f"snake_dqn_{version}.pth")
     elapsed = time.perf_counter() - start_time
 
-    with open("training_history_v1.csv", "w", newline="") as file:
+    with open(f"training_history_{version}.csv", "w", newline="") as file:
         writer = csv.writer(file)
 
         writer.writerow([
@@ -136,4 +147,4 @@ def train():
     print(f"Steps per second: {global_step / elapsed:.2f}")
 
 if __name__ == "__main__":
-    train()
+    train(observation_mode="spatial", episodes = 5000, logging_interval = 100)

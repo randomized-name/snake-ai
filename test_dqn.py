@@ -2,7 +2,7 @@ import numpy as np
 import pytest
 import torch
 from torch import nn
-from dqn import QNetwork, compute_loss
+from dqn import QNetwork, compute_loss, flatten_observation
 
 
 def test_loss_is_scalar():
@@ -71,3 +71,39 @@ def test_gradient_flow():
 
     assert all(p.grad is not None for p in model.parameters())
     assert all(p.grad is None for p in target_model.parameters())
+
+def test_flatten_feature_observation():
+    observation = np.array(
+        [1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1],
+        dtype=np.float32
+    )
+
+    result = flatten_observation(observation)
+
+    assert result.shape == (11,)
+    assert result.dtype == np.float32
+    np.testing.assert_array_equal(result, observation)
+
+
+def test_flatten_multidimensional_array():
+    observation = np.array([[1, 2], [3, 4]])
+
+    result = flatten_observation(observation)
+
+    assert result.shape == (4,)
+    assert result.dtype == np.float32
+    np.testing.assert_array_equal(result, [1, 2, 3, 4])
+
+
+def test_invalid_observation_type():
+    with pytest.raises(TypeError):
+        flatten_observation("invalid")
+
+
+def test_v2_network_output_shape():
+    model = QNetwork(11)
+    states = torch.zeros((64, 11))
+
+    output = model(states)
+
+    assert output.shape == (64, 3)
